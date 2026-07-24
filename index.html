@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Final Password Challenge</title>
+  <style>
+    :root {
+      --navy: #102a43;
+      --blue: #2563eb;
+      --blue-dark: #1d4ed8;
+      --sky: #dbeafe;
+      --white: #ffffff;
+      --text: #243b53;
+      --muted: #627d98;
+      --success: #15803d;
+      --error: #b91c1c;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      padding: 24px;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(255,255,255,0.9), transparent 35%),
+        linear-gradient(135deg, #dbeafe 0%, #eff6ff 45%, #bfdbfe 100%);
+    }
+
+    .card {
+      position: relative;
+      z-index: 2;
+      width: min(100%, 520px);
+      padding: 42px 34px;
+      border: 1px solid rgba(255,255,255,0.8);
+      border-radius: 24px;
+      background: rgba(255,255,255,0.94);
+      box-shadow: 0 24px 70px rgba(15, 42, 67, 0.20);
+      text-align: center;
+      backdrop-filter: blur(12px);
+    }
+
+    .lock-icon {
+      width: 72px;
+      height: 72px;
+      display: grid;
+      place-items: center;
+      margin: 0 auto 18px;
+      border-radius: 50%;
+      background: var(--sky);
+      font-size: 34px;
+      box-shadow: inset 0 0 0 1px rgba(37, 99, 235, 0.12);
+    }
+
+    h1 {
+      margin: 0;
+      color: var(--navy);
+      font-size: clamp(2rem, 7vw, 3rem);
+      line-height: 1.05;
+    }
+
+    .subtitle {
+      margin: 14px auto 28px;
+      max-width: 390px;
+      color: var(--muted);
+      font-size: 1.05rem;
+      line-height: 1.55;
+    }
+
+    form {
+      display: grid;
+      gap: 14px;
+    }
+
+    label {
+      text-align: left;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    input {
+      width: 100%;
+      padding: 16px 18px;
+      border: 2px solid #bcccdc;
+      border-radius: 14px;
+      outline: none;
+      font-size: 1.15rem;
+      text-align: center;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+    }
+
+    input:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.14);
+    }
+
+    input.shake {
+      animation: shake 0.35s ease;
+    }
+
+    button {
+      border: 0;
+      border-radius: 14px;
+      padding: 16px 20px;
+      color: var(--white);
+      background: linear-gradient(135deg, var(--blue), var(--blue-dark));
+      font-size: 1.05rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(37, 99, 235, 0.25);
+      transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+    }
+
+    button:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 14px 28px rgba(37, 99, 235, 0.30);
+    }
+
+    button:active {
+      transform: translateY(1px);
+    }
+
+    button:disabled {
+      cursor: default;
+      opacity: 0.85;
+      transform: none;
+    }
+
+    .message {
+      min-height: 26px;
+      margin: 4px 0 0;
+      font-weight: 700;
+      line-height: 1.4;
+    }
+
+    .message.error {
+      color: var(--error);
+    }
+
+    .message.success {
+      color: var(--success);
+      font-size: 1.12rem;
+    }
+
+    .success-panel {
+      display: none;
+      margin-top: 22px;
+      padding: 22px;
+      border-radius: 18px;
+      background: #ecfdf3;
+      border: 1px solid #86efac;
+    }
+
+    .success-panel.show {
+      display: block;
+      animation: pop 0.55s ease both;
+    }
+
+    .success-panel h2 {
+      margin: 0 0 8px;
+      color: var(--success);
+      font-size: 1.8rem;
+    }
+
+    .success-panel p {
+      margin: 0;
+      color: #166534;
+      font-size: 1.02rem;
+    }
+
+    .confetti {
+      position: fixed;
+      top: -20px;
+      z-index: 10;
+      width: 12px;
+      height: 18px;
+      pointer-events: none;
+      animation: fall linear forwards;
+    }
+
+    @keyframes fall {
+      0% {
+        transform: translate3d(0, -10vh, 0) rotate(0deg);
+      }
+      100% {
+        transform: translate3d(var(--drift), 115vh, 0) rotate(var(--spin));
+      }
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-8px); }
+      50% { transform: translateX(8px); }
+      75% { transform: translateX(-5px); }
+    }
+
+    @keyframes pop {
+      0% { opacity: 0; transform: scale(0.85); }
+      65% { transform: scale(1.04); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    @media (max-width: 520px) {
+      .card {
+        padding: 34px 22px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="card" aria-labelledby="page-title">
+    <div class="lock-icon" aria-hidden="true">🔒</div>
+    <h1 id="page-title">Final Challenge</h1>
+    <p class="subtitle">
+      Enter the final password to complete the challenge.
+    </p>
+
+    <form id="passwordForm" novalidate>
+      <label for="password">Final password</label>
+      <input
+        id="password"
+        name="password"
+        type="password"
+        autocomplete="off"
+        autocapitalize="characters"
+        spellcheck="false"
+        placeholder="Enter password"
+        aria-describedby="message"
+        autofocus
+      />
+      <button id="submitButton" type="submit">Unlock</button>
+      <p id="message" class="message" aria-live="polite"></p>
+    </form>
+
+    <section id="successPanel" class="success-panel" aria-live="polite">
+      <h2>Congratulations!</h2>
+      <p>You entered the correct final password.</p>
+    </section>
+  </main>
+
+  <script>
+    (() => {
+      const CORRECT_PASSWORD = "HYPOXIA";
+      const form = document.getElementById("passwordForm");
+      const input = document.getElementById("password");
+      const button = document.getElementById("submitButton");
+      const message = document.getElementById("message");
+      const successPanel = document.getElementById("successPanel");
+
+      function launchConfetti() {
+        const colors = [
+          "#2563eb", "#22c55e", "#f59e0b",
+          "#ef4444", "#a855f7", "#06b6d4", "#ec4899"
+        ];
+
+        const totalPieces = 180;
+
+        for (let i = 0; i < totalPieces; i++) {
+          const piece = document.createElement("div");
+          piece.className = "confetti";
+
+          const size = 7 + Math.random() * 9;
+          const duration = 2.6 + Math.random() * 3.4;
+          const delay = Math.random() * 1.1;
+
+          piece.style.left = Math.random() * 100 + "vw";
+          piece.style.width = size + "px";
+          piece.style.height = size * (0.7 + Math.random()) + "px";
+          piece.style.backgroundColor =
+            colors[Math.floor(Math.random() * colors.length)];
+          piece.style.borderRadius = Math.random() > 0.55 ? "50%" : "2px";
+          piece.style.animationDuration = duration + "s";
+          piece.style.animationDelay = delay + "s";
+          piece.style.setProperty("--drift", (Math.random() * 260 - 130) + "px");
+          piece.style.setProperty("--spin", (Math.random() * 1440 - 720) + "deg");
+
+          document.body.appendChild(piece);
+
+          window.setTimeout(() => {
+            piece.remove();
+          }, (duration + delay) * 1000 + 300);
+        }
+      }
+
+      function showError(text) {
+        message.textContent = text;
+        message.className = "message error";
+        input.setAttribute("aria-invalid", "true");
+        input.classList.remove("shake");
+        void input.offsetWidth;
+        input.classList.add("shake");
+        input.select();
+      }
+
+      function unlock() {
+        input.disabled = true;
+        button.disabled = true;
+        button.textContent = "Unlocked ✓";
+        input.setAttribute("aria-invalid", "false");
+        message.textContent = "";
+        message.className = "message";
+        successPanel.classList.add("show");
+        launchConfetti();
+
+        window.setTimeout(launchConfetti, 900);
+      }
+
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+
+        const enteredPassword = input.value.trim().toUpperCase();
+
+        if (!enteredPassword) {
+          showError("Please enter the final password.");
+          return;
+        }
+
+        if (enteredPassword === CORRECT_PASSWORD) {
+          unlock();
+        } else {
+          showError("That password is not correct. Try again.");
+        }
+      });
+
+      input.addEventListener("input", () => {
+        if (message.classList.contains("error")) {
+          message.textContent = "";
+          message.className = "message";
+          input.removeAttribute("aria-invalid");
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
